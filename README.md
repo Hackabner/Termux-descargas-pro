@@ -35,7 +35,8 @@ pkg update -y && pkg install git -y
 ··
 
 ```bash
-git clone https://github.com/hackabner/hackabner-downloader.git
+ git clone https://github.com/Hackabner/Termux-descargas-pro.git
+
 ```
 
 ··
