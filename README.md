@@ -1,32 +1,27 @@
-# 🎯 Hackabner Descargas Pro
+# 🎯 Termux Descargas Pro
 
-Script en Bash para descargar videos y música desde múltiples plataformas como YouTube, Instagram, Facebook, TikTok y más.  
-Compatible con Termux y Kali Linux. Ejecutable global con el comando `hackabner`.  
-Desarrollado por **Hackabner**, con colaboración de **[HackCrist](https://github.com/hackcrist)**.
-
----
-
-## 🚀 Funciones principales
-
-✅ Descarga por enlace  
-✅ Conversión automática a MP3  
-✅ Descarga desde YouTube, TikTok, Instagram, Facebook  
-✅ Búsqueda por nombre (video o música)  
-✅ Instalación de dependencias automática  
-✅ Comando global: `hackabner`
+Script en Bash para descargar videos y música desde YouTube, Instagram, Facebook, TikTok y más.  
+Compatible con Termux y Kali Linux. Interfaz de menú interactivo, comando global y dependencias automáticas.
 
 ---
 
-## 👥 Colaboradores
+## 🚀 Funciones disponibles
 
-- 👨‍💻 Autor: **Hackabner**  
-- 🤝 Colaborador: **HackCrist**
+✅ Descargar desde Instagram  
+✅ Descargar videos de YouTube  
+✅ Descargar desde Facebook  
+✅ Películas públicas (HD)  
+✅ Conversión a MP3  
+✅ Videos desde TikTok  
+✅ Buscar por nombre (m = música, v = video)  
+✅ Instalación automática de dependencias  
+✅ Compatible con Termux y Linux
 
 ---
 
 ## 📦 Instalación
 
-### 📱 En Termux (Android)
+### 📱 En Termux
 
 ```bash
 pkg update -y && pkg install git -y
@@ -35,14 +30,13 @@ pkg update -y && pkg install git -y
 ··
 
 ```bash
- git clone https://github.com/Hackabner/Termux-descargas-pro.git
-
+git clone https://github.com/NOMBRE-DE-TU-AMIGO/Termux-descargas-pro.git
 ```
 
 ··
 
 ```bash
-cd hackabner-downloader
+cd Termux-descargas-pro
 ```
 
 ··
@@ -68,13 +62,13 @@ sudo apt update && sudo apt install git python3 python3-pip ffmpeg -y
 ··
 
 ```bash
-git clone https://github.com/hackabner/hackabner-downloader.git
+git clone https://github.com/NOMBRE-DE-TU-AMIGO/Termux-descargas-pro.git
 ```
 
 ··
 
 ```bash
-cd hackabner-downloader
+cd Termux-descargas-pro
 ```
 
 ··
@@ -91,24 +85,15 @@ hackabner
 
 ---
 
-## 📋 Menú principal
+## 👤 Créditos
 
-1. Instagram  
-2. YouTube  
-3. Facebook  
-4. Películas (HD públicas)  
-5. MP3  
-6. TikTok  
-7. Buscar por nombre (`m` = música / `v` = video)  
-0. Salir
+- 🔧 Código original creado por **Hackabner**  
+- 🤝 Colaborador: **[HackCrist](https://github.com/hackcrist)**  
+- 📁 Repositorio mantenido por el propietario actual
 
 ---
 
 ## 📜 Licencia
 
 Este proyecto está licenciado bajo la **Apache License 2.0**.  
-Consulta el archivo `LICENSE` para más detalles.
-
----
-
-© 2025 Hackabner & HackCrist. Todos los derechos reservados.
+Consulta el archivo `LICENSE` para más información.
