@@ -1,27 +1,25 @@
 # 🎯 Termux Descargas Pro
 
-Script en Bash para descargar videos y música desde YouTube, Instagram, Facebook, TikTok y más.  
-Compatible con Termux y Kali Linux. Interfaz de menú interactivo, comando global y dependencias automáticas.
+Script interactivo en Bash para descargar videos y música desde múltiples plataformas como YouTube, Instagram, TikTok, Facebook e Instagram.  
+Diseñado para Termux y Kali Linux, con interfaz visual, menú interactivo, instalación automática de dependencias y ejecución global con el comando `hackabner`.
 
 ---
 
-## 🚀 Funciones disponibles
+## 🚀 Funciones principales
 
-✅ Descargar desde Instagram  
-✅ Descargar videos de YouTube  
-✅ Descargar desde Facebook  
-✅ Películas públicas (HD)  
-✅ Conversión a MP3  
-✅ Videos desde TikTok  
-✅ Buscar por nombre (m = música, v = video)  
-✅ Instalación automática de dependencias  
-✅ Compatible con Termux y Linux
+- 📥 Descargar desde Instagram, YouTube, Facebook y TikTok  
+- 🎧 Convertir videos de YouTube a MP3  
+- 🎬 Descargar películas públicas en HD  
+- 🔍 Buscar contenido por nombre (modo video o música)  
+- ⚙️ Instalación automática de Python, ffmpeg y yt-dlp  
+- 💻 Compatible con Termux y sistemas Linux como Kali  
+- 🧠 Comando global: `hackabner`
 
 ---
 
 ## 📦 Instalación
 
-### 📱 En Termux
+### 📱 En Termux (Android)
 
 ```bash
 pkg update -y && pkg install git -y
@@ -30,7 +28,7 @@ pkg update -y && pkg install git -y
 ··
 
 ```bash
-git clone https://github.com/NOMBRE-DE-TU-AMIGO/Termux-descargas-pro.git
+git clone https://github.com/Hackabner/Termux-descargas-pro.git
 ```
 
 ··
@@ -62,7 +60,7 @@ sudo apt update && sudo apt install git python3 python3-pip ffmpeg -y
 ··
 
 ```bash
-git clone https://github.com/NOMBRE-DE-TU-AMIGO/Termux-descargas-pro.git
+git clone https://github.com/Hackabner/Termux-descargas-pro.git
 ```
 
 ··
@@ -85,11 +83,26 @@ hackabner
 
 ---
 
+## 📋 Menú de opciones
+
+```
+1. Instagram
+2. YouTube
+3. Facebook
+4. Películas HD
+5. MP3
+6. TikTok
+7. Buscar por nombre (m = música, v = video)
+0. Salir
+```
+
+---
+
 ## 👤 Créditos
 
-- 🔧 Código original creado por **Hackabner**  
+- 🔧 Autor del código: **Hackabner**  
 - 🤝 Colaborador: **[HackCrist](https://github.com/hackcrist)**  
-- 📁 Repositorio mantenido por el propietario actual
+- 📁 Proyecto gestionado por el propietario de este repositorio
 
 ---
 
@@ -97,3 +110,7 @@ hackabner
 
 Este proyecto está licenciado bajo la **Apache License 2.0**.  
 Consulta el archivo `LICENSE` para más información.
+
+---
+
+© 2025 Hackabner & HackCrist. Todos los derechos reservados.
