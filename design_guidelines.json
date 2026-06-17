@@ -1,0 +1,148 @@
+{
+  "app_name": "StarPay Collections",
+  "personality": "7 Dark-First Utility DARK",
+  "personality_one_liner": "A sleek, deep-space operational command center for debt management, inspired by aerospace telemetry.",
+  "color": {
+    "surface": "#050505",
+    "onSurface": "#FFFFFF",
+    "surfaceSecondary": "#151515",
+    "onSurfaceSecondary": "#EBEBEB",
+    "surfaceTertiary": "#262626",
+    "onSurfaceTertiary": "#A3A3A3",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#000000",
+    "brand": "#FFFFFF",
+    "brandPrimary": "#FFFFFF",
+    "onBrandPrimary": "#000000",
+    "brandSecondary": "#333333",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#1F1F1F",
+    "onBrandTertiary": "#FFFFFF",
+    "success": "#34C759",
+    "onSuccess": "#000000",
+    "warning": "#FF9F0A",
+    "onWarning": "#000000",
+    "error": "#FF453A",
+    "onError": "#000000",
+    "info": "#64D2FF",
+    "onInfo": "#000000",
+    "border": "#262626",
+    "borderStrong": "#404040",
+    "divider": "#1A1A1A"
+  },
+  "typography": {
+    "displayFontFamily": "Barlow Condensed",
+    "textFontFamily": "Satoshi",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous outer padding (lg/xl) with tight internal component padding (sm/md) to create dense, telemetry-like data clusters surrounded by deep space.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 4,
+    "md": 8,
+    "lg": 16,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use heavy tinted glass (>=75% surface opacity) on bottom tabs and sticky headers over scrolling client lists.",
+      "Use glass on modal scrims."
+    ],
+    "dont's": [
+      "Do not use glass on standard data cards or list items to preserve the stark utility aesthetic."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Login",
+      "purpose": "Secure admin access point.",
+      "states": {
+        "loading": "Centered white spinner on deep obsidian.",
+        "empty": "N/A",
+        "error": "Standard alert toast."
+      },
+      "layout": "Full-bleed abstract geometric dark space image in background. A gradient scrim fading to solid surface at the bottom. The login form (Google + Email) sits in the bottom third."
+    },
+    {
+      "name": "Dashboard",
+      "purpose": "High-level command center showing total receivables and overdue alerts.",
+      "states": {
+        "loading": "Skeleton text blocks matching telemetry style.",
+        "empty": "Zero state showing 'All systems optimal. No outstanding debts.'",
+        "error": "Red error text with a retry button."
+      },
+      "layout": "Top telemetry cards showing Total Expected and Total Overdue (using Barlow Condensed for oversized numbers). Below, a horizontally scrolling list of 'Critical' (overdue) clients, followed by a 'Recent Payments' feed."
+    },
+    {
+      "name": "Clients",
+      "purpose": "Directory of all managed accounts.",
+      "states": {
+        "loading": "Skeleton list rows.",
+        "empty": "Illustration of an empty orbit. 'No clients assigned.'",
+        "error": "Error loading clients."
+      },
+      "layout": "Sticky glass search bar at top. Flat list of clients. Each row shows Name, Due Date, and a status dot (Green=Paid, Red=Overdue). Tapping a row opens the Client Detail sheet/screen."
+    },
+    {
+      "name": "ClientDetail",
+      "purpose": "Manage individual debt, register payments, and trigger WhatsApp reminders.",
+      "states": {
+        "loading": "Skeleton details.",
+        "empty": "N/A",
+        "error": "Error loading client."
+      },
+      "layout": "Large numeric display of Current Debt at the top. Two primary action pills: 'Register Payment' (Solid White) and 'WhatsApp Reminder' (Outlined). Below, a timeline history of payments and generated reminders."
+    }
+  ],
+  "images": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1709625862266-014ef072fd93?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwZGFyayUyMGFic3RyYWN0JTIwZ2VvbWV0cmljJTIwc3BhY2V8ZW58MHx8fHwxNzgxNzAxNjc3fDA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1709625862266-014ef072fd93?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwZGFyayUyMGFic3RyYWN0JTIwZ2VvbWV0cmljJTIwc3BhY2V8ZW58MHx8fHwxNzgxNzAxNjc3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract minimal dark geometric space"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the <Colors> NO_TOLERANCE rule: NO BLUES OR PURPLES. We are using stark white, blacks, and greys with semantic success/error colors only.",
+    "Implement the 'Dark-First Utility' aesthetic: focus on glanceable metrics, condensed numeric fonts (Barlow Condensed), and stark contrast over soft playful UI.",
+    "The login screen MUST use the provided `hero_background` image with a strict gradient-to-dark scrim (top-to-bottom, fading to >=75% surface) before placing the login form over it.",
+    "The 'WhatsApp Reminder' action should dynamically construct a message (e.g., 'Hola [Name], recuerda tu pago de [Amount] para el [Date]') and open WhatsApp using the Linking API.",
+    "Use small indicator dots (Success/Error colors) to show paid/overdue status rather than large colored cards. Keep the UI disciplined and monochrome.",
+    "Ensure the primary CTA is always sticky at the bottom in scrollable forms (e.g., Add Client, Register Payment)."
+  ],
+  "haptics": {
+    "button_press": "light",
+    "payment_registered": "success",
+    "whatsapp_link_generated": "medium",
+    "tab_switch": "selection"
+  }
+}
