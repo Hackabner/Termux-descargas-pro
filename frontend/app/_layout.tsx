@@ -1,27 +1,69 @@
-import { Stack } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { KeyboardProvider } from "react-native-keyboard-controller";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
 
 import { useIconFonts } from "@/src/hooks/use-icon-fonts";
+import { useAppFonts } from "@/src/hooks/use-app-fonts";
+import { AuthProvider, useAuth } from "@/src/context/AuthContext";
+import { ToastProvider } from "@/src/components/Toast";
+import { C } from "@/src/theme";
 
 // Keep the native splash visible from cold start until icon fonts register.
-// Required because @expo/vector-icons' componentDidMount fallback fires
-// Font.loadAsync against a broken vendor path if any <Icon> mounts before
-// the family is registered — which throws on Android Expo Go.
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
-  const [loaded, error] = useIconFonts();
+function RootNav() {
+  const { user, loading } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
 
   useEffect(() => {
-    if (loaded || error) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded, error]);
+    if (loading) return;
+    const inAuth = segments[0] === "login";
+    if (!user && !inAuth) router.replace("/login");
+    else if (user && inAuth) router.replace("/(tabs)");
+  }, [user, loading, segments, router]);
 
-  // If the CDN is unreachable we fall through on error rather than wedging
-  // the app — icons will tofu, but the app still boots.
-  if (!loaded && !error) return null;
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: C.surface },
+        animation: "slide_from_right",
+      }}
+    >
+      <Stack.Screen name="client/form" options={{ presentation: "modal" }} />
+    </Stack>
+  );
+}
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+export default function RootLayout() {
+  const [iconsLoaded, iconErr] = useIconFonts();
+  const [fontsLoaded, fontErr] = useAppFonts();
+  const ready = (iconsLoaded || iconErr) && (fontsLoaded || fontErr);
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return <View style={{ flex: 1, backgroundColor: C.surface }} />;
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: C.surface }}>
+      <SafeAreaProvider>
+        <KeyboardProvider>
+          <AuthProvider>
+            <ToastProvider>
+              <StatusBar style="light" />
+              <RootNav />
+            </ToastProvider>
+          </AuthProvider>
+        </KeyboardProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
 }
