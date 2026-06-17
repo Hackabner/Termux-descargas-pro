@@ -1,0 +1,157 @@
+{
+  "app_name": "Starlink Pay",
+  "personality": "7 Dark-First Utility DARK",
+  "personality_one_liner": "A high-contrast, precise, and futuristic command center built for speed, tracking Starlink customer debts with absolute clarity.",
+  "color": {
+    "surface": "#0D0E15",
+    "onSurface": "#F3F4F6",
+    "surfaceSecondary": "#1A1D27",
+    "onSurfaceSecondary": "#D1D5DB",
+    "surfaceTertiary": "#262A38",
+    "onSurfaceTertiary": "#9CA3AF",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#000000",
+    "brand": "#00E5FF",
+    "brandPrimary": "#00E5FF",
+    "onBrandPrimary": "#000000",
+    "brandSecondary": "#00B2FF",
+    "onBrandSecondary": "#000000",
+    "brandTertiary": "#003D4D",
+    "onBrandTertiary": "#00E5FF",
+    "success": "#00E676",
+    "onSuccess": "#00331A",
+    "warning": "#FFEA00",
+    "onWarning": "#4D4600",
+    "error": "#FF1744",
+    "onError": "#4D0014",
+    "info": "#2979FF",
+    "onInfo": "#001D4D",
+    "border": "#262A38",
+    "borderStrong": "#3A4156",
+    "divider": "#1F2330"
+  },
+  "typography": {
+    "displayFontFamily": "Space Grotesk",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Strict alignment, tight grouping for metrics. Padding should be deliberate to separate data without feeling loose.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "false",
+    "do's": [
+      "Use subtle tonal separation instead of glass for performance and clarity on dense data screens."
+    ],
+    "dont's": [
+      "No heavy blurs, no frosted glass on cards. Keep the utility raw and sharp."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "haptics": {
+    "button_press": "impactLight",
+    "tab_change": "selection",
+    "payment_success": "notificationSuccess",
+    "pull_to_refresh": "impactMedium",
+    "error_state": "notificationError"
+  },
+  "screens": [
+    {
+      "name": "Dashboard",
+      "purpose": "Financial command center showing total outstanding debt, collected this month, and upcoming due dates.",
+      "states": {
+        "loading": "Centered sleek spinner in brand color over surface.",
+        "empty": "Should not be empty unless no clients exist. Show 'No hay clientes registrados' illustration with Add Client CTA.",
+        "error": "Failed to load metrics. Retry button with error icon."
+      },
+      "layout": "Top hero card (abstract connected nodes background with vertical gradient scrim) displaying the total 'Deuda Pendiente' in oversized Space Grotesk typography. Below, a 2-col grid for 'Cobrado del Mes' and 'Vencimientos'. Underneath, a vertical list of 'Próximos a Vencer' items using surfaceSecondary rows with stark red/warning status text. A sticky FAB at the bottom right for quick actions (Nuevo Pago / Nuevo Cliente)."
+    },
+    {
+      "name": "ClientsList",
+      "purpose": "Searchable registry of all Starlink customers and their current debt status.",
+      "states": {
+        "loading": "Skeleton rows of client cards.",
+        "empty": "Phosphor users icon inside brandTertiary tinted circle. Text: 'No tienes clientes registrados'. Primary CTA: 'Añadir Cliente'.",
+        "error": "Error message with retry action."
+      },
+      "layout": "Sticky search bar at the top with border styling. Vertical list of client cards. Each card shows Client Name (Plus Jakarta Sans), Phone, and right-aligned Debt Amount (Space Grotesk). Use success color for 'Al día', error color for 'Deuda'. Sticky FAB at the bottom to add a new client."
+    },
+    {
+      "name": "ClientDetail",
+      "purpose": "Detailed view of a single client, their debt history, payment logs, and action triggers.",
+      "states": {
+        "loading": "Skeleton profile layout.",
+        "empty": "No payments recorded yet.",
+        "error": "Error loading client profile."
+      },
+      "layout": "Profile header using the abstract deep space background with a 70% opacity gradient scrim. Client name and total debt overlay. Below, a segmented control (Deudas | Pagos). The active view shows a timeline of transactions. At the bottom, a sticky container over the safe area housing two primary actions: 'Registrar Pago' (brandPrimary) and 'Enviar WhatsApp' (surfaceTertiary with brand icon)."
+    },
+    {
+      "name": "RegisterPaymentModal",
+      "purpose": "Bottom sheet or full-screen modal to input a payment amount and update balance.",
+      "states": {
+        "loading": "Submitting payment spinner.",
+        "empty": "N/A",
+        "error": "Validation error on amount input."
+      },
+      "layout": "Clean, single-column form. 'Monto a pagar' uses oversized numeric input. Toggle for 'Generar Recibo PDF'. Sticky 'Confirmar Pago' button bound to KeyboardAvoidingView at the bottom."
+    }
+  ],
+  "images": {
+    "starlink_logo": {
+      "url": "https://images.unsplash.com/photo-1652017681821-61cd1a8ad37b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxzdGFybGluayUyMGxvZ28lMjB0cmFuc3BhcmVudHxlbnwwfHx8fDE3ODE2OTkwNDN8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Starlink brand logo"
+    },
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGNvbm5lY3RlZCUyMG5ldHdvcmslMjBub2RlcyUyMGRhcmslMjBjeWFuJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODE2OTkwNDN8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract futuristic connected network nodes in dark cyan"
+    },
+    "profile_cover": {
+      "url": "https://images.unsplash.com/photo-1557264337-e8a93017fe92?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGZ1dHVyaXN0aWMlMjBkZWVwJTIwc3BhY2UlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODE2OTkwNDN8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract futuristic deep space dark background"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use Dark-First Utility layout. Heavy use of borders and tonal backgrounds (#1A1D27, #262A38), NO box-shadows or glassmorphism. This is a functional command center.",
+    "Implement the 'gradient-to-dark scrim pattern' STRICTLY on hero_background and profile_cover. The scrim must fade to >=70% surface (#0D0E15) to ensure readability of the text overlaid.",
+    "Use Space Grotesk (weight 500 max) for all numerical data, balances, and large headers. Use Plus Jakarta Sans (weight 500 max) for body text and labels.",
+    "Ensure 'Registrar Pago' and 'Enviar WhatsApp' CTAs are sticky at the bottom of the Client Detail screen, above the safe area, avoiding overlap with scrolling content.",
+    "Web search results confirmed that dark fintech dashboards should rely on precise accent colors. Use the electric cyan (`brand`: #00E5FF) only for active states, primary buttons, and progress indicators. Avoid excessive decorative colors.",
+    "Set up Google Auth screens using the deep space dark background, overlaid with the Starlink logo and a simple login CTA.",
+    "Never use indigo, violet, or purple. Stick strictly to the defined palette of deep near-black blues and electric cyan.",
+    "Wire haptics on all button presses (impactLight) and success states (notificationSuccess) as specified in the guidelines."
+  ]
+}
